@@ -1,0 +1,29 @@
+Dataset: Algerian Forest Fires (UCI 547)
+Registros: 244 (fuego 138, no fuego 106)
+Particiones: holdout 80/20 estratificado, semilla 42; validación cruzada de 5 folds estratificados sobre el 80% de entrenamiento
+Holdout: 195 de entrenamiento / 49 de test
+
+Validación cruzada (media ± desvío entre folds, sobre el 80% de entrenamiento)
+                      modelo      accuracy      f1_fuego  recall_fuego       roc_auc
+Baseline (clase mayoritaria) 0.564 ± 0.000 0.721 ± 0.000 1.000 ± 0.000 0.500 ± 0.000
+         Regresión logística 0.969 ± 0.025 0.973 ± 0.021 0.982 ± 0.022 0.995 ± 0.006
+               Random forest 0.985 ± 0.021 0.987 ± 0.018 0.991 ± 0.018 0.997 ± 0.005
+
+Holdout (20% nunca visto en CV ni en el ajuste)
+                      modelo  accuracy  f1_fuego  recall_fuego  roc_auc
+Baseline (clase mayoritaria)     0.571     0.727         1.000     0.50
+         Regresión logística     0.959     0.964         0.964     0.99
+               Random forest     0.959     0.966         1.000     1.00
+
+Importancia de variables (random forest)
+isi            0.297
+ffmc           0.293
+fwi            0.194
+dmc            0.071
+bui            0.056
+dc             0.056
+rain           0.018
+temperature    0.007
+rh             0.006
+ws             0.001
+
